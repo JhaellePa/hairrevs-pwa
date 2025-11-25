@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HairRevs</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#e91e63" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-inner">
+      <img src="assets/logo.png" alt="HairRevs logo" class="splash-logo" />
+      <div class="splash-text-block">
+        <h1 class="splash-title">HairRevs</h1>
+        <p class="splash-tagline">Authentic Reviews and Videos<br/>For You, By You</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="app-header-main">
+        <div class="app-header-greeting">
+          <div class="avatar-circle">
+            <span class="avatar-initial">J</span>
+          </div>
+          <div class="greeting-text">
+            <span class="hello-label">Welcome back</span>
+            <span class="hello-name">Beauty Lover</span>
+          </div>
+        </div>
+        <button class="pill-button" id="headerAddVideoBtn">Add a Video</button>
+      </div>
+      <div class="search-bar-wrap">
+        <div class="search-icon">🔍</div>
+        <input
+          id="globalSearchInput"
+          class="search-input"
+          type="text"
+          placeholder="Search brand name..."
+          autocomplete="off"
+        />
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Home View -->
+      <section id="home-view" class="view active-view">
+        <div class="hero-banner">
+          <div class="hero-text">
+            <p class="hero-kicker">Real installs. Real experiences.</p>
+            <h2 class="hero-title">Is your hair brand <span>reliable?</span></h2>
+            <p class="hero-subtitle">Search above to see honest reviews and videos before you buy.</p>
+          </div>
+        </div>
+
+        <section class="carousel-section" id="featuredSection">
+          <div class="section-header">
+            <h3 class="section-title">Featured Brands</h3>
+            <button class="see-all-button" data-target-view="brands">See all ▸</button>
+          </div>
+          <div class="scroll-row" id="featuredCarousel">
+            <!-- Filled by JS -->
+          </div>
+        </section>
+
+        <section class="carousel-section" id="recentlyViewedSection">
+          <div class="section-header">
+            <h3 class="section-title">Recently Viewed</h3>
+          </div>
+          <div class="scroll-row" id="recentlyViewedRow">
+            <!-- Filled by JS -->
+          </div>
+        </section>
+
+        <section class="grid-section">
+          <div class="section-header">
+            <h3 class="section-title">Top Picks</h3>
+            <span class="section-subtitle">4★ and up</span>
+          </div>
+          <div class="brand-grid" id="topPicksGrid">
+            <!-- Filled by JS -->
+          </div>
+        </section>
+
+        <section class="grid-section">
+          <div class="section-header">
+            <h3 class="section-title">New Brands</h3>
+            <span class="section-subtitle">Recently added</span>
+          </div>
+          <div class="brand-grid" id="newBrandsGrid">
+            <!-- Filled by JS -->
+          </div>
+        </section>
+      </section>
+
+      <!-- Add View -->
+      <section id="add-view" class="view">
+        <div class="section-header">
+          <h3 class="section-title">Share Your Experience</h3>
+        </div>
+        <p class="helper-text">In the next version you'll be able to upload videos, add new brands, and leave reviews directly from here.</p>
+        <div class="add-options">
+          <button class="primary-button">Add Video (coming soon)</button>
+          <button class="primary-button outlined">Add a Brand (coming soon)</button>
+          <button class="primary-button outlined">Add Review (coming soon)</button>
+        </div>
+      </section>
+
+      <!-- All Brands View -->
+      <section id="brands-view" class="view">
+        <div class="section-header brands-header">
+          <h3 class="section-title">All Brands</h3>
+        </div>
+        <div class="search-bar-wrap brands-search">
+          <div class="search-icon">🔍</div>
+          <input
+            id="brandsSearchInput"
+            class="search-input"
+            type="text"
+            placeholder="Search all brands..."
+            autocomplete="off"
+          />
+        </div>
+        <div class="brand-list" id="allBrandsList">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- Favorites Placeholder -->
+      <section id="favorites-view" class="view">
+        <div class="simple-placeholder">
+          <h3>Favorites coming soon</h3>
+          <p>Save the brands and videos you trust most.</p>
+        </div>
+      </section>
+
+      <!-- Profile Placeholder -->
+      <section id="profile-view" class="view">
+        <div class="simple-placeholder">
+          <h3>Profile coming soon</h3>
+          <p>Sign in to see your activity and uploads.</p>
+        </div>
+      </section>
+
+      <!-- Brand Detail View -->
+      <section id="brand-view" class="view">
+        <button id="backToHomeBtn" class="back-button">← Back</button>
+
+        <div id="brandHeader" class="brand-header">
+          <!-- populated by JS -->
+        </div>
+
+        <div id="brandInfo" class="brand-info">
+          <!-- populated by JS -->
+        </div>
+
+        <div class="brand-header-actions">
+          <button class="icon-button" id="favoriteBrandBtn">♡ Add to favorites</button>
+        </div>
+
+        <div class="brand-tabs">
+          <button class="brand-tab brand-tab-active" data-tab="reviews">Reviews</button>
+          <button class="brand-tab" data-tab="videos">Videos</button>
+        </div>
+
+        <section class="brand-tab-panel" id="brandReviewsPanel">
+          <h3 class="section-title">Reviews</h3>
+          <div id="brandRatingSummary" class="rating-summary">
+            <!-- simple star summary -->
+          </div>
+          <div id="reviewList" class="review-list">
+            <!-- reviews -->
+          </div>
+        </section>
+
+        <section class="brand-tab-panel brand-tab-panel-hidden" id="brandVideosPanel">
+          <h3 class="section-title">Videos</h3>
+          <div class="filters-section">
+            <div class="filters-row">
+              <div class="filter-group">
+                <label for="filterType">Type</label>
+                <select id="filterType"></select>
+              </div>
+              <div class="filter-group">
+                <label for="filterTexture">Texture</label>
+                <select id="filterTexture"></select>
+              </div>
+              <div class="filter-group">
+                <label for="filterColor">Color</label>
+                <select id="filterColor"></select>
+              </div>
+              <div class="filter-group">
+                <label for="filterLength">Length</label>
+                <select id="filterLength"></select>
+              </div>
+            </div>
+          </div>
+          <div id="videoGrid" class="video-grid">
+            <!-- videos -->
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-item nav-item-active" data-view="home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-view="brands">
+        <span class="nav-icon">🏷</span>
+        <span class="nav-label">Brands</span>
+      </button>
+      <button class="nav-item" data-view="add">
+        <span class="nav-icon">＋</span>
+        <span class="nav-label">Add</span>
+      </button>
+      <button class="nav-item" data-view="favorites">
+        <span class="nav-icon">♥</span>
+        <span class="nav-label">Favorites</span>
+      </button>
+      <button class="nav-item" data-view="profile">
+        <span class="nav-icon">👤</span>
+        <span class="nav-label">Profile</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
